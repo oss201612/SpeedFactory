@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://deb58ftg60quy"]
+
+[ext_resource type="Texture2D" uid="uid://4u0oy3acgy5q" path="res://assets/building/core-shard.png" id="1_moahw"]
+[ext_resource type="Script" path="res://scripts/bulidings/core_shard.gd" id="2_core"]
+
+[node name="CoreShard" type="Node2D" unique_id=1762537634]
+script = ExtResource("2_core")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=938811332]
+position = Vector2(32, 32)
+texture = ExtResource("1_moahw")

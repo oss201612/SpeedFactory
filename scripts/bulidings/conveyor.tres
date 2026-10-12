@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="InventoryItem" format=3 uid="uid://dsvpixyqsc5hn"]
+
+[ext_resource type="PackedScene" uid="uid://bnwb4ugux6j21" path="res://scripts/bulidings/conveyor.tscn" id="1_4wjqs"]
+[ext_resource type="Script" uid="uid://b0xb0idve5x6e" path="res://scripts/gui/inventory_item.gd" id="2_reehy"]
+[ext_resource type="Texture2D" uid="uid://hs2u6qne8oox" path="res://assets/building/conveyor-0-0.png" id="3_w8ejl"]
+
+[resource]
+script = ExtResource("2_reehy")
+name = "conveyor"
+texture = ExtResource("3_w8ejl")
+scene = ExtResource("1_4wjqs")
+footprint = Vector2i(1, 1)
+metadata/_custom_type_script = "uid://b0xb0idve5x6e"

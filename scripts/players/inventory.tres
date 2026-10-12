@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="Inventory" format=3 uid="uid://b2ucydu8ph40h"]
+
+[ext_resource type="Script" uid="uid://b0xb0idve5x6e" path="res://scripts/gui/inventory_item.gd" id="1_3jx37"]
+[ext_resource type="PackedScene" uid="uid://c5huotsq3gdfg" path="res://scripts/bulidings/drill.tscn" id="2_xq4wy"]
+[ext_resource type="Texture2D" uid="uid://b4324ublnx062" path="res://assets/building/Kreslicí plátno 1.png" id="3_3td2a"]
+[ext_resource type="Script" uid="uid://br7l84cppm2k7" path="res://scripts/gui/invetory_things.gd" id="3_htr5x"]
+[ext_resource type="PackedScene" uid="uid://bnwb4ugux6j21" path="res://scripts/bulidings/conveyor.tscn" id="4_y1noq"]
+[ext_resource type="Texture2D" uid="uid://hs2u6qne8oox" path="res://assets/building/conveyor-0-0.png" id="5_wi5kd"]
+[ext_resource type="Resource" uid="uid://dorksh0x71to4" path="res://scripts/bulidings/core-shard.tres" id="6_3td2a"]
+
+[sub_resource type="Resource" id="Resource_tna1h"]
+script = ExtResource("1_3jx37")
+name = "drill"
+texture = ExtResource("3_3td2a")
+scene = ExtResource("2_xq4wy")
+footprint = Vector2i(2, 2)
+metadata/_custom_type_script = "uid://b0xb0idve5x6e"
+
+[sub_resource type="Resource" id="Resource_usbyo"]
+script = ExtResource("1_3jx37")
+name = "conveyor"
+texture = ExtResource("5_wi5kd")
+scene = ExtResource("4_y1noq")
+footprint = Vector2i(1, 1)
+metadata/_custom_type_script = "uid://b0xb0idve5x6e"
+
+[resource]
+script = ExtResource("3_htr5x")
+items = Array[ExtResource("1_3jx37")]([SubResource("Resource_tna1h"), SubResource("Resource_usbyo"), ExtResource("6_3td2a")])
+metadata/_custom_type_script = "uid://br7l84cppm2k7"

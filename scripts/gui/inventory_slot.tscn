@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://chev4qthof4ne"]
+
+[ext_resource type="Script" uid="uid://dpmoej3m2qddm" path="res://scripts/gui/inventory_slot.gd" id="1_fnphb"]
+[ext_resource type="Texture2D" uid="uid://cpfm7xwhl0l4q" path="res://assets/gui/hotbar_slot.png" id="1_gvd68"]
+
+[node name="Slot" type="Button" unique_id=782101124]
+self_modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(28, 28)
+offset_right = 28.0
+offset_bottom = 28.0
+script = ExtResource("1_fnphb")
+
+[node name="background" type="Sprite2D" parent="." unique_id=1154518944]
+scale = Vector2(0.875, 0.875)
+texture = ExtResource("1_gvd68")
+centered = false
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1954426237]
+layout_mode = 0
+offset_right = 28.0
+offset_bottom = 28.0
+
+[node name="Panel" type="Panel" parent="CenterContainer" unique_id=420576240]
+layout_mode = 2
+
+[node name="item" type="Sprite2D" parent="CenterContainer/Panel" unique_id=1880226312]
+scale = Vector2(0.25, 0.25)

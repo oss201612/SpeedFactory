@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://c5huotsq3gdfg"]
+
+[ext_resource type="Script" uid="uid://cay4k8p6yf71e" path="res://scripts/bulidings/drill.gd" id="1_et6uy"]
+[ext_resource type="Texture2D" uid="uid://b4324ublnx062" path="res://assets/building/Kreslicí plátno 1.png" id="2_mqtkt"]
+
+[node name="Drill" type="Node2D" unique_id=316883775]
+y_sort_enabled = true
+script = ExtResource("1_et6uy")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=110272820]
+position = Vector2(16, 16)
+texture = ExtResource("2_mqtkt")

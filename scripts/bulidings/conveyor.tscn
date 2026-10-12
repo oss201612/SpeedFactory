@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bnwb4ugux6j21"]
+
+[ext_resource type="Texture2D" uid="uid://hs2u6qne8oox" path="res://assets/building/conveyor-0-0.png" id="1_4veqx"]
+[ext_resource type="Script" path="res://scripts/bulidings/conveyor.gd" id="2_conv"]
+
+[node name="Conveyor" type="Node2D" unique_id=175237135]
+script = ExtResource("2_conv")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=788383088]
+texture = ExtResource("1_4veqx")

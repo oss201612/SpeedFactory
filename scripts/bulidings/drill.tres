@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="InventoryItem" format=3 uid="uid://bvjsvlc04m2wj"]
+
+[ext_resource type="PackedScene" uid="uid://c5huotsq3gdfg" path="res://scripts/bulidings/drill.tscn" id="1_55jj2"]
+[ext_resource type="Script" uid="uid://b0xb0idve5x6e" path="res://scripts/gui/inventory_item.gd" id="1_pgifj"]
+[ext_resource type="Texture2D" uid="uid://b4324ublnx062" path="res://assets/building/Kreslicí plátno 1.png" id="2_pgifj"]
+
+[resource]
+script = ExtResource("1_pgifj")
+name = "drill"
+texture = ExtResource("2_pgifj")
+scene = ExtResource("1_55jj2")
+footprint = Vector2i(2, 2)
+metadata/_custom_type_script = "uid://b0xb0idve5x6e"
