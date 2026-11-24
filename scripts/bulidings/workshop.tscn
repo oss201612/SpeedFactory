@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://dy5620mrwp2nd"]
+
+[ext_resource type="Script" path="res://scripts/bulidings/producer.gd" id="9_script"]
+[ext_resource type="Texture2D" uid="uid://br77qh8bysggt" path="res://assets/building/workshop.png" id="1_gd0do"]
+
+[node name="Workshop" type="Node2D" unique_id=921553209]
+script = ExtResource("9_script")
+building_type = "workshop"
+craft_time = 1.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=274641077]
+texture = ExtResource("1_gd0do")
+offset = Vector2(16, 16)

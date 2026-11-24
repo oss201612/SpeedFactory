@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://c7fd1d7g2ycfx"]
+
+[ext_resource type="Script" path="res://scripts/bulidings/refinery.gd" id="9_script"]
+[ext_resource type="Texture2D" uid="uid://ba6nkawjj183e" path="res://assets/building/refinary.png" id="1_lll8t"]
+
+[node name="Refinary" type="Node2D" unique_id=834569824]
+script = ExtResource("9_script")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1098928089]
+texture = ExtResource("1_lll8t")
+offset = Vector2(16, 16)

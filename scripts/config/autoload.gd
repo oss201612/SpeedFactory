@@ -1,48 +1,32 @@
 extends Node
 
+## Global game state: score and point multipliers.
+## The player has no resource inventory, everything is converted to score in the core.
+
 signal score_changed(new_score: int)
 
-const RESOURCE_COLORS := {
-	"copper": Color(0.8, 0.4, 0.1),
-	"iron":   Color(0.7, 0.7, 0.8),
-	"sand":   Color(0.9, 0.8, 0.3),
-	"lead":   Color(0.4, 0.35, 0.5)
-}
-
-const SCORE_VALUES := {
-	"copper": 5,
-	"iron":   5,
-	"sand":   1,
-	"lead":   5
-}
-
-var resources := {
-	"iron":   0,
-	"copper": 0,
-	"sand":   0,
-	"lead":   0
-}
+## Global multiplier for every item delivered to the core (for future upgrades).
+var score_multiplier: float = 1.0
+## Extra multiplier for items processed by a refinery ("refined " prefix).
+var refined_multiplier: float = 2.0
 
 var score: int = 0
 
 
-func can_afford(cost: Dictionary) -> bool:
-	for type in cost:
-		if resources.get(type, 0) < cost[type]:
-			return false
-	return true
+func reset_game() -> void:
+	score = 0
+	score_multiplier = 1.0
+	refined_multiplier = 2.0
 
 
-func spend(cost: Dictionary):
-	for type in cost:
-		resources[type] -= cost[type]
+## Points the core gives for one item, including all multipliers.
+func item_value(type: String) -> int:
+	var value := float(Recipes.base_points(type))
+	if type.begins_with(Recipes.REFINED_PREFIX):
+		value *= refined_multiplier
+	return int(round(value * score_multiplier))
 
 
-func add_resource(type: String, amount: int):
-	if resources.has(type):
-		resources[type] += amount
-
-
-func add_score(type: String):
-	score += SCORE_VALUES.get(type, 0)
+func add_score(type: String) -> void:
+	score += item_value(type)
 	score_changed.emit(score)

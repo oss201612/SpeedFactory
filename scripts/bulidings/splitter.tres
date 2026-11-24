@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="InventoryItem" format=3 uid="uid://bmxuq2ipcylcp"]
+
+[ext_resource type="PackedScene" uid="uid://wpb2nj50tmek" path="res://scripts/bulidings/splitter.tscn" id="1_rf062"]
+[ext_resource type="Script" uid="uid://b0xb0idve5x6e" path="res://scripts/gui/inventory_item.gd" id="2_w3dko"]
+[ext_resource type="Texture2D" uid="uid://w1ewxeafv08a" path="res://assets/building/splitter.png" id="3_vlrp8"]
+
+[resource]
+script = ExtResource("2_w3dko")
+name = "splitter"
+texture = ExtResource("3_vlrp8")
+scene = ExtResource("1_rf062")
+footprint = Vector2i(1, 1)
+metadata/_custom_type_script = "uid://b0xb0idve5x6e"

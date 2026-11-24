@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://dvaox5y60ebws"]
+
+[ext_resource type="Script" path="res://scripts/bulidings/producer.gd" id="9_script"]
+[ext_resource type="Texture2D" uid="uid://bvcu6cueymllo" path="res://assets/building/press.png" id="1_bvafx"]
+
+[node name="Perss" type="Node2D" unique_id=981237321]
+script = ExtResource("9_script")
+building_type = "press"
+craft_time = 0.5
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1243943644]
+texture = ExtResource("1_bvafx")
+offset = Vector2(16, 16)

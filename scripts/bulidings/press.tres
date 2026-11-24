@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="InventoryItem" format=3 uid="uid://cinrgpml0be7l"]
+
+[ext_resource type="Script" uid="uid://b0xb0idve5x6e" path="res://scripts/gui/inventory_item.gd" id="1_kovkk"]
+[ext_resource type="PackedScene" uid="uid://dvaox5y60ebws" path="res://scripts/bulidings/perss.tscn" id="1_p1lpi"]
+[ext_resource type="Texture2D" uid="uid://bvcu6cueymllo" path="res://assets/building/press.png" id="2_t28b0"]
+
+[resource]
+script = ExtResource("1_kovkk")
+name = "press"
+texture = ExtResource("2_t28b0")
+scene = ExtResource("1_p1lpi")
+footprint = Vector2i(2, 2)
+metadata/_custom_type_script = "uid://b0xb0idve5x6e"

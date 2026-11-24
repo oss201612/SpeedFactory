@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://b3f5814wrnwx4"]
+
+[ext_resource type="Script" path="res://scripts/bulidings/producer.gd" id="9_script"]
+[ext_resource type="Texture2D" uid="uid://cvbi1v1nf6mnj" path="res://assets/building/smelter.png" id="1_8xo46"]
+
+[node name="Smleter" type="Node2D" unique_id=2027099246]
+script = ExtResource("9_script")
+building_type = "smelter"
+craft_time = 0.5
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=283845275]
+texture = ExtResource("1_8xo46")
+offset = Vector2(16, 16)

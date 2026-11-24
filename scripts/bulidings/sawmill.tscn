@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://dt7nebk6k35uh"]
+
+[ext_resource type="Script" path="res://scripts/bulidings/producer.gd" id="9_script"]
+[ext_resource type="Texture2D" uid="uid://be1aieiuvcs4f" path="res://assets/building/sawmill.png" id="1_shf6f"]
+
+[node name="Sawmill" type="Node2D" unique_id=920814912]
+script = ExtResource("9_script")
+building_type = "sawmill"
+craft_time = 0.25
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=891335664]
+texture = ExtResource("1_shf6f")
+offset = Vector2(16, 16)

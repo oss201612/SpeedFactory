@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://wpb2nj50tmek"]
+
+[ext_resource type="Script" path="res://scripts/bulidings/splitter.gd" id="9_script"]
+[ext_resource type="Texture2D" uid="uid://w1ewxeafv08a" path="res://assets/building/splitter.png" id="1_t1i2d"]
+
+[node name="Splitter" type="Node2D" unique_id=283715885]
+script = ExtResource("9_script")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2003817010]
+texture = ExtResource("1_t1i2d")

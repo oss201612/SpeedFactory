@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="InventoryItem" format=3 uid="uid://cf3h8a0fcwg3"]
+
+[ext_resource type="Script" uid="uid://b0xb0idve5x6e" path="res://scripts/gui/inventory_item.gd" id="1_akueb"]
+[ext_resource type="PackedScene" uid="uid://fi33wslftp5e" path="res://scripts/bulidings/bridge.tscn" id="1_pdw5j"]
+[ext_resource type="Texture2D" uid="uid://cqhcwb3oh6dux" path="res://assets/building/bridge.png" id="2_pdw5j"]
+
+[resource]
+script = ExtResource("1_akueb")
+name = "bridge"
+texture = ExtResource("2_pdw5j")
+scene = ExtResource("1_pdw5j")
+footprint = Vector2i(1, 1)
+metadata/_custom_type_script = "uid://b0xb0idve5x6e"

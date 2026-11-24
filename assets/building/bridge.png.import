@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://brucjjpnsujsw"
-path="res://.godot/imported/drill.png-e3452d68c3bedf9ceec35675bf4b86e8.ctex"
+uid="uid://cqhcwb3oh6dux"
+path="res://.godot/imported/bridge.png-241d3e94cf2c550a9ba97020665d162d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/building/drill.png"
-dest_files=["res://.godot/imported/drill.png-e3452d68c3bedf9ceec35675bf4b86e8.ctex"]
+source_file="res://assets/building/bridge.png"
+dest_files=["res://.godot/imported/bridge.png-241d3e94cf2c550a9ba97020665d162d.ctex"]
 
 [params]
 

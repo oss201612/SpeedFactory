@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="InventoryItem" format=3 uid="uid://3g4edhp413to"]
+
+[ext_resource type="PackedScene" uid="uid://dt7nebk6k35uh" path="res://scripts/bulidings/sawmill.tscn" id="1_nxc2m"]
+[ext_resource type="Script" uid="uid://b0xb0idve5x6e" path="res://scripts/gui/inventory_item.gd" id="1_okoqd"]
+[ext_resource type="Texture2D" uid="uid://be1aieiuvcs4f" path="res://assets/building/sawmill.png" id="2_nxc2m"]
+
+[resource]
+script = ExtResource("1_okoqd")
+name = "sawmill"
+texture = ExtResource("2_nxc2m")
+scene = ExtResource("1_nxc2m")
+footprint = Vector2i(2, 2)
+metadata/_custom_type_script = "uid://b0xb0idve5x6e"

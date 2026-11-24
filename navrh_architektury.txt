@@ -1,0 +1,316 @@
+NÁVRH ARCHITEKTURY HRY
+=======================
+
+1. HLAVNÍ PROCESY
+=================
+
+1.1 Spuštění hry
+
+Po spuštění se nejprve zobrazí hlavní menu. Hráč si z něj bude moci vybrat:
+
+- pokračování uložené hry,
+- novou hru,
+- případně nastavení nebo ukončení hry.
+
+Po volbě nové hry nebo pokračování se načte herní scéna s hlavním světem.
+
+
+1.2 Hlavní herní scéna
+
+Hlavní třídou herního světa je `main_stage.gd`. Tato třída bude řídit mapu,
+hráče, umisťování budov a seznam obsazených buněk.
+
+`main_stage.gd` bude například:
+
+- převádět pozici kurzoru na pozici v mřížce,
+- kontrolovat, zda lze budovu umístit,
+- vytvářet náhled budovy,
+- ukládat budovy do seznamu nebo slovníku,
+- odstraňovat budovy,
+- spravovat skóre a čas hry,
+- komunikovat s uživatelským rozhraním.
+
+Výrobní logika nemá být přímo v `main_stage.gd`. Ta patří do jednotlivých
+budov.
+
+
+1.3 Umístění budovy
+
+Hráč vybere budovu z nabídky. Vytvoří se průhledný náhled, který se pohybuje
+po mřížce.
+
+Náhledová budova nesmí vyrábět ani přenášet zdroje a nemá zobrazovat běžný
+informační panel. Po potvrzení se náhled změní na skutečnou budovu a její
+obsazené buňky se zapíší do dat hlavní scény.
+
+
+1.4 Přenos zdrojů
+
+Jedním z možných řešení je vytvořit společnou třídu `Building`, která by
+obsahovala vlastnosti a funkce sdílené různými budovami. Konkrétní seznam
+budov zatím není pevně určen.
+
+`Building` může obsahovat například:
+
+- stav `RUNNING` nebo `SLEEPING`,
+- kapacitu, pokud ji daná budova používá,
+- `transfer_speed`,
+- inventář předmětů,
+- směr budovy,
+- `input_sides`,
+- `output_sides`.
+
+Přenos proběhne pouze tehdy, když:
+
+- zdrojová budova má daný předmět,
+- její výstupní strana je povolená,
+- cílová budova má povolený vstup,
+- cílová budova může předmět přijmout.
+
+Pokud cílová budova předmět odmítne, nesmí se předmět ztratit.
+
+
+1.5 Informace po najetí kurzorem
+
+Po najetí na skutečnou budovu se zobrazí malý panel se stavem a obsahem jejího
+inventáře.
+
+Údaj resources/minute se první sekundy nezobrazí. Po získání dat se bude
+počítat z klouzavého okna posledních pěti sekund:
+
+počet předmětů za posledních 5 sekund * 12 = předměty za minutu
+
+Nejde tedy o pevný přepočet jedné dávky každých pět sekund. Hodnota vždy
+popisuje posledních pět sekund.
+
+
+2. MOŽNÉ TŘÍDY A ODPOVĚDNOSTI
+=============================
+
+Následující třídy jsou pouze příklady možného rozdělení systému. Neurčují,
+jaké konkrétní budovy nebo systémy musí být ve výsledné hře.
+
+2.1 `main_stage.gd` - hlavní herní scéna
+
+Je hlavní třídou herní scény.
+
+Odpovědnosti:
+
+- mapa a mřížka,
+- umisťování budov,
+- kontrola překrývání,
+- seznam obsazených buněk,
+- náhled budovy,
+- skóre a čas,
+- komunikace s UI.
+
+
+2.2 `Building` - možná společná třída budov
+
+Jednou z možností je použít `Building` jako rodičovskou třídu pro budovy,
+které budou sdílet stejnou základní logiku.
+
+Společné metody mohou být:
+
+- `setup()` pro pozici a směr,
+- `accept_item()` pro přijetí předmětu,
+- `output_item()` pro odeslání předmětu,
+- `output_to_building()` pro předání jiné budově,
+- `set_running()` pro změnu stavu,
+- `set_preview_mode()` pro vypnutí logiky náhledu.
+
+Třída může řešit společné statistiky přenosu a informační panel. Pokud se
+později ukáže, že některá budova funguje výrazně jinak, nemusí z této třídy
+dědit nebo může používat pouze její vybrané části.
+
+
+2.3 Příklad možné budovy: `Conveyor`
+
+Jedním příkladem budovy může být dopravník. Nemusí mít samostatný složitý
+systém směrů nebo inventáře.
+
+Směr bude určen pomocí:
+
+- `input_sides`,
+- `output_sides`.
+
+Předmět bude uložen ve společném inventáři budovy. Postup předávání bude řídit
+`transfer_speed`. V takovém příkladu dopravník hlavně určí, odkud může předmět přijmout a kam
+ho může odeslat.
+
+
+2.4 Příklad možné výrobní budovy: `Drill`
+
+Dalším příkladem může být budova, která vytváří zdroje.
+
+Bude obsahovat:
+
+- typ vyráběného zdroje,
+- časovač výroby,
+- `transfer_speed` jako rychlost výroby nebo předávání.
+
+V tomto příkladu by výroba mohla používat `transfer_speed`. Pokud je připojena
+další budova, pokusí se jí zdroj předat. Pokud připojení není možné, mohla by
+zdroj dočasně uložit, pokud by taková mechanika byla požadována.
+
+
+2.5 Příklad cílové budovy: `Core`
+
+Dalším příkladem může být cílová budova, která zdroje nepoužívá jako sklad.
+
+Taková budova by například:
+
+- nebude mít ukládací kapacitu,
+- nebude mít vlastní inventář pro dlouhodobé skladování,
+- po přijetí zdroje okamžitě přidá odpovídající počet bodů,
+- zdroj se po předání do Core nebude dále uchovávat.
+
+
+2.6 Inventář nabídky budov
+
+Inventář ve hře není inventář hráče se surovinami. Jedná se pouze o nabídku
+budov, které lze vybrat a umístit.
+
+Hráč nebude mít vlastní inventář zdrojů. Bude mít pouze skóre.
+
+Nabídka bude obsahovat 12 slotů ve formátu 4 x 3. Po výběru slotu se vytvoří
+náhled příslušné budovy.
+
+
+2.7 `ResourceDefinition` - možný budoucí datový typ
+
+Do budoucna může vzniknout samostatný Godot `Resource` pro definici zdroje.
+
+Mohl by obsahovat:
+
+- interní id, například `copper`,
+- název,
+- ikonu,
+- barvu,
+- hodnotu ve skóre.
+
+Hmotnost, velikost a kategorie nejsou pro současný projekt potřebné. Přidaly
+by se pouze tehdy, kdyby je vyžadovala nová herní mechanika.
+
+
+3. ZVOLENÉ TECHNOLOGIE A ALTERNATIVY
+====================================
+
+3.1 Godot Engine
+
+Byl zvolen Godot Engine, protože obsahuje téměř vše potřebné pro tuto 2D hru:
+
+- Node2D pro herní objekty,
+- TileMap pro mapu,
+- Control a CanvasLayer pro UI,
+- scény pro opakovaně použitelné budovy,
+- GDScript pro herní logiku,
+- Resource soubory pro data.
+
+
+4. NÁVRH UKLÁDÁNÍ HRY
+======================
+
+Ukládání by mělo být oddělené od herní logiky a mělo by používat samostatnou
+třídu, například `SaveManager`.
+
+`SaveManager` by měl:
+
+- vytvořit data aktuální hry,
+- zvalidovat je,
+- uložit je do souboru,
+- načíst je při pokračování hry,
+- odmítnout poškozený nebo neúplný soubor.
+
+
+4.1 Data ukládaná do souboru
+
+Ukládat se budou například:
+
+- počet bodů,
+- čas nebo timer hry,
+- obtížnost hry, například `0 = lehká`, `1 = normální`, `2 = těžká`,
+- rozložení budov,
+- typ každé budovy,
+- pozice každé budovy,
+- její směr,
+- případné další nastavení budovy,
+- nastavení z konfiguračního systému.
+
+Pokud budova používá inventář, může být uložen také její aktuální obsah.
+Core inventář mít nebude, protože zdroj po přijetí okamžitě převede na body.
+
+
+4.2 Uložení budov
+
+Pro každou budovu je vhodné uložit záznam podobný tomuto:
+
+{
+  "type": "conveyor",
+  "position": [10, 6],
+  "facing": 0,
+  "inventory": {
+    "copper": 1
+  }
+}
+
+Při načítání se podle `type` vybere správná scéna budovy. Poté se nastaví
+pozice, směr a případná data inventáře.
+
+Rozložení budov může být uloženo jako seznam záznamů. Slovník podle souřadnic
+je možné vytvořit až po načtení pro rychlou kontrolu obsazenosti.
+
+
+4.3 Formát souboru
+
+Doporučený formát je JSON v souboru s příponou `.save`.
+
+Příklad:
+
+{
+  "version": 1,
+  "score": 120,
+  "timer": 483.5,
+  "difficulty": 1,
+  "config": {
+    "map_width": 50,
+    "map_height": 30
+  },
+  "buildings": [
+    {
+      "type": "drill",
+      "position": [4, 7],
+      "facing": 0,
+      "inventory": {
+        "copper": 2
+      }
+    }
+  ]
+}
+
+JSON je vhodnější než vlastní text oddělený středníky:
+
+- podporuje seznamy i vnořené slovníky,
+- lépe se rozšiřuje,
+- je čitelný při ladění,
+- umožňuje uložit inventáře a konfigurační data,
+- není nutné ručně řešit rozdělování hodnot středníkem.
+
+Vlastní text se středníky by byl jednodušší pouze pro velmi malé množství
+pevných hodnot. Pro seznam budov a jejich inventáře by byl méně přehledný
+a náchylnější k chybám.
+
+
+4.4 Verze a validace uložené hry
+
+Soubor by měl obsahovat položku `version`. Při změně datového formátu lze
+starší verzi převést nebo odmítnout srozumitelnou chybou.
+
+Před načtením se musí ověřit:
+
+- zda má soubor správný formát,
+- zda existuje typ budovy,
+- zda je pozice platná,
+- zda se budovy nepřekrývají,
+- zda jsou hodnoty timeru, bodů a obtížnosti platné,
+- zda konfigurace neobsahuje nepovolené hodnoty.

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="InventoryItem" format=3 uid="uid://dab854ugtdlvi"]
+
+[ext_resource type="Script" uid="uid://b0xb0idve5x6e" path="res://scripts/gui/inventory_item.gd" id="1_1vjfh"]
+[ext_resource type="PackedScene" uid="uid://dy5620mrwp2nd" path="res://scripts/bulidings/workshop.tscn" id="1_snm5h"]
+[ext_resource type="Texture2D" uid="uid://br77qh8bysggt" path="res://assets/building/workshop.png" id="2_snm5h"]
+
+[resource]
+script = ExtResource("1_1vjfh")
+name = "workshop"
+texture = ExtResource("2_snm5h")
+scene = ExtResource("1_snm5h")
+footprint = Vector2i(2, 2)
+metadata/_custom_type_script = "uid://b0xb0idve5x6e"

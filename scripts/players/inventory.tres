@@ -1,30 +1,19 @@
 [gd_resource type="Resource" script_class="Inventory" format=3 uid="uid://b2ucydu8ph40h"]
 
 [ext_resource type="Script" uid="uid://b0xb0idve5x6e" path="res://scripts/gui/inventory_item.gd" id="1_3jx37"]
-[ext_resource type="PackedScene" uid="uid://c5huotsq3gdfg" path="res://scripts/bulidings/drill.tscn" id="2_xq4wy"]
-[ext_resource type="Texture2D" uid="uid://b4324ublnx062" path="res://assets/building/Kreslicí plátno 1.png" id="3_3td2a"]
 [ext_resource type="Script" uid="uid://br7l84cppm2k7" path="res://scripts/gui/invetory_things.gd" id="3_htr5x"]
-[ext_resource type="PackedScene" uid="uid://bnwb4ugux6j21" path="res://scripts/bulidings/conveyor.tscn" id="4_y1noq"]
-[ext_resource type="Texture2D" uid="uid://hs2u6qne8oox" path="res://assets/building/conveyor-0-0.png" id="5_wi5kd"]
+[ext_resource type="Resource" uid="uid://bvjsvlc04m2wj" path="res://scripts/bulidings/drill.tres" id="4_drill"]
+[ext_resource type="Resource" uid="uid://dsvpixyqsc5hn" path="res://scripts/bulidings/conveyor.tres" id="5_conveyor"]
 [ext_resource type="Resource" uid="uid://dorksh0x71to4" path="res://scripts/bulidings/core-shard.tres" id="6_3td2a"]
-
-[sub_resource type="Resource" id="Resource_tna1h"]
-script = ExtResource("1_3jx37")
-name = "drill"
-texture = ExtResource("3_3td2a")
-scene = ExtResource("2_xq4wy")
-footprint = Vector2i(2, 2)
-metadata/_custom_type_script = "uid://b0xb0idve5x6e"
-
-[sub_resource type="Resource" id="Resource_usbyo"]
-script = ExtResource("1_3jx37")
-name = "conveyor"
-texture = ExtResource("5_wi5kd")
-scene = ExtResource("4_y1noq")
-footprint = Vector2i(1, 1)
-metadata/_custom_type_script = "uid://b0xb0idve5x6e"
+[ext_resource type="Resource" uid="uid://bmxuq2ipcylcp" path="res://scripts/bulidings/splitter.tres" id="12_grfh5"]
+[ext_resource type="Resource" uid="uid://cf3h8a0fcwg3" path="res://scripts/bulidings/bridge.tres" id="9_04gof"]
+[ext_resource type="Resource" uid="uid://3g4edhp413to" path="res://scripts/bulidings/sawmill.tres" id="7_y1noq"]
+[ext_resource type="Resource" uid="uid://qu2vqhdi264c" path="res://scripts/bulidings/smelter.tres" id="10_hslp2"]
+[ext_resource type="Resource" uid="uid://cinrgpml0be7l" path="res://scripts/bulidings/press.tres" id="8_wi5kd"]
+[ext_resource type="Resource" uid="uid://dab854ugtdlvi" path="res://scripts/bulidings/workshop.tres" id="13_j268w"]
+[ext_resource type="Resource" uid="uid://bvjv05yql6cmm" path="res://scripts/bulidings/refinary.tres" id="11_gg6o6"]
 
 [resource]
 script = ExtResource("3_htr5x")
-items = Array[ExtResource("1_3jx37")]([SubResource("Resource_tna1h"), SubResource("Resource_usbyo"), ExtResource("6_3td2a")])
+items = Array[ExtResource("1_3jx37")]([ExtResource("4_drill"), ExtResource("5_conveyor"), ExtResource("6_3td2a"), ExtResource("12_grfh5"), ExtResource("9_04gof"), ExtResource("7_y1noq"), ExtResource("10_hslp2"), ExtResource("8_wi5kd"), ExtResource("13_j268w"), ExtResource("11_gg6o6")])
 metadata/_custom_type_script = "uid://br7l84cppm2k7"

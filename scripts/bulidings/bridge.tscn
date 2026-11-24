@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://fi33wslftp5e"]
+
+[ext_resource type="Script" path="res://scripts/bulidings/bridge.gd" id="9_script"]
+[ext_resource type="Texture2D" uid="uid://cqhcwb3oh6dux" path="res://assets/building/bridge.png" id="1_fk67e"]
+
+[node name="Bridge" type="Node2D" unique_id=775229453]
+script = ExtResource("9_script")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2131566378]
+texture = ExtResource("1_fk67e")
