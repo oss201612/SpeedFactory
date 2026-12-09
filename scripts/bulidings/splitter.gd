@@ -4,6 +4,9 @@ extends Building
 ## (left turn, straight, right turn). Outputs take turns one item at a time; a blocked
 ## output is skipped.
 
+## Items per second without the "transfer_speed" upgrade.
+const BASE_SPEED := 3.0
+
 ## Item currently inside the splitter.
 var held_item: String = ""
 ## Progress of the held item from 0 to 1.
@@ -14,7 +17,7 @@ var _next_output: int = 0
 
 func _ready() -> void:
 	inventory_capacity = 1
-	transfer_speed = 3.0
+	transfer_speed = BASE_SPEED
 	footprint = Vector2i.ONE
 	is_transport = true
 	input_sides = [false, false, false, false]
@@ -43,6 +46,7 @@ func accept_item(type: String, input_side: int = -1) -> bool:
 
 
 func _process(delta: float) -> void:
+	transfer_speed = BASE_SPEED + Autoload.upgrade_value("transfer_speed")
 	super._process(delta)
 	if held_item.is_empty():
 		return
@@ -68,3 +72,16 @@ func _try_output() -> void:
 			item_progress = 0.0
 			_next_output = (index + 1) % order.size()
 			return
+
+
+func get_save_data() -> Dictionary:
+	return {"item": held_item, "progress": item_progress, "next_output": _next_output}
+
+
+func load_save_data(data: Dictionary) -> void:
+	held_item = str(data.get("item", ""))
+	inventory.clear()
+	if not held_item.is_empty():
+		inventory[held_item] = 1
+	item_progress = clampf(float(data.get("progress", 0.0)), 0.0, 1.0)
+	_next_output = posmod(int(data.get("next_output", 0)), 3)

@@ -6,7 +6,6 @@
 [node name="Workshop" type="Node2D" unique_id=921553209]
 script = ExtResource("9_script")
 building_type = "workshop"
-craft_time = 1.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=274641077]
 texture = ExtResource("1_gd0do")

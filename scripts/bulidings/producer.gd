@@ -8,8 +8,6 @@ extends Building
 
 ## Recipe group in Recipes.LIST: "drill", "sawmill", "smelter", "press", "workshop".
 @export var building_type: String = ""
-## Seconds needed for one craft.
-@export var craft_time: float = 1.0
 ## How many crafts worth of each input may wait in the building.
 @export var input_buffer_crafts: int = 2
 ## Maximum finished items waiting for a free conveyor.
@@ -28,13 +26,19 @@ var _next_output_index: int = 0
 func _ready() -> void:
 	footprint = Vector2i(2, 2)
 	rotates = false
-	transfer_speed = 1.0 / maxf(craft_time, 0.001)
 	input_sides = [true, true, true, true]
 	output_sides = [true, true, true, true]
 	super._ready()
 	var recipes := Recipes.for_building(building_type)
 	if recipe.is_empty() and not recipes.is_empty():
 		_apply_recipe(recipes[0])
+	transfer_speed = 1.0 / _craft_time()
+
+
+## Seconds per craft: the recipe time multiplied by the "productivity" upgrade.
+func _craft_time() -> float:
+	var base_time := float(recipe.get("time", 1.0))
+	return maxf(base_time * Autoload.upgrade_value("productivity"), 0.01)
 
 
 func get_choices() -> Array:
@@ -82,6 +86,8 @@ func _can_accept_input(type: String) -> bool:
 
 
 func _process(delta: float) -> void:
+	var craft_time := _craft_time()
+	transfer_speed = 1.0 / craft_time
 	super._process(delta)
 	_push_outputs()
 	if _can_craft():
@@ -156,6 +162,29 @@ func _output_count() -> int:
 	for amount in _outputs.values():
 		count += int(amount)
 	return count
+
+
+func get_save_data() -> Dictionary:
+	return {
+		"recipe": get_selected_choice(),
+		"inventory": inventory.duplicate(),
+		"outputs": _outputs.duplicate(),
+		"craft_timer": _craft_timer,
+	}
+
+
+func load_save_data(data: Dictionary) -> void:
+	var saved_recipe := Recipes.find(str(data.get("recipe", "")))
+	if not saved_recipe.is_empty() and saved_recipe["building"] == building_type:
+		_apply_recipe(saved_recipe)
+	inventory = _int_dictionary(data.get("inventory", {}))
+	_outputs = _int_dictionary(data.get("outputs", {}))
+	# Outputs are part of the inventory; never keep more outputs than stored items.
+	for type in _outputs.keys():
+		_outputs[type] = mini(_outputs[type], int(inventory.get(type, 0)))
+		if _outputs[type] <= 0:
+			_outputs.erase(type)
+	_craft_timer = maxf(float(data.get("craft_timer", 0.0)), 0.0)
 
 
 func _recipe_text() -> String:

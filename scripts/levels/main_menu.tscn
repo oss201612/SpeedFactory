@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://dv0kio1u7n43j"]
+
+[ext_resource type="Script" path="res://scripts/levels/main_menu.gd" id="1_menu"]
+
+[node name="MainMenu" type="Control" unique_id=1151359524]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.06, 0.08, 0.12, 1)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Content" type="VBoxContainer" parent="Center"]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Center/Content"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "SpeedFactory"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="Center/Content" unique_id=737196240]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(360, 54)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "New game"
+
+[node name="Button2" type="Button" parent="Center/Content" unique_id=1115650489]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(360, 54)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Load"
+
+[node name="TutorialButton" type="Button" parent="Center/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(360, 54)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Tutorial"
+
+[node name="Button3" type="Button" parent="Center/Content" unique_id=43911473]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(360, 54)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Exit"

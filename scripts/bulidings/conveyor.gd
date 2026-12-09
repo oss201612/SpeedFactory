@@ -1,10 +1,14 @@
 extends Building
 
 ## Conveyor: takes items from its back side and moves them to the building in front.
+## It carries a batch of up to Autoload.upgrade_value("conveyor_batch") items; items that
+## join while the batch is moving ride along. Speed = BASE_SPEED + "transfer_speed" upgrade.
 
-## Item currently moving across the conveyor.
-var held_item: String = ""
-## Progress of the moving item from 0 to 1.
+const BASE_SPEED := 1.5
+
+## Items on the belt in arrival order.
+var items: Array[String] = []
+## Progress of the batch from 0 to 1.
 var item_progress: float = 0.0
 
 ## Marker for the moving item. Kept hidden: items have no color or texture on the belt.
@@ -13,8 +17,7 @@ var _item_dot: Polygon2D
 
 ## Creates the moving-item marker and shared building UI.
 func _ready() -> void:
-	inventory_capacity = 1
-	transfer_speed = 1.5
+	transfer_speed = BASE_SPEED
 	footprint = Vector2i.ONE
 	is_transport = true
 	input_sides = [false, false, false, false]
@@ -36,23 +39,30 @@ func setup(c: Vector2i, dir: int) -> void:
 	output_sides[facing] = true
 
 
-## Starts moving an item if the conveyor is empty and the entering side is valid.
+## Batch size from the "conveyor_batch" upgrade.
+func _capacity() -> int:
+	return maxi(int(Autoload.upgrade_value("conveyor_batch")), 1)
+
+
+## Adds an item to the batch if there is room and the entering side is valid.
 func accept_item(type: String, input_side: int = -1) -> bool:
-	if not held_item.is_empty():
+	if items.size() >= _capacity():
 		return false
 	if input_side >= 0 and not _side_is_enabled(input_sides, input_side):
 		return false
-	held_item = type
-	inventory[type] = 1
-	item_progress = 0.0
+	if items.is_empty():
+		item_progress = 0.0
+	items.append(type)
+	inventory[type] = int(inventory.get(type, 0)) + 1
 	_record_transfer(_received_during_sample, type)
 	return true
 
 
-## Advances the item and tries to deliver it when it reaches the end.
+## Advances the batch and tries to deliver it when it reaches the end.
 func _process(delta: float) -> void:
+	transfer_speed = BASE_SPEED + Autoload.upgrade_value("transfer_speed")
 	super._process(delta)
-	if held_item.is_empty():
+	if items.is_empty():
 		return
 	item_progress += transfer_speed * delta
 	_item_dot.position = Vector2(-16.0 + 32.0 * clampf(item_progress, 0.0, 1.0), 0)
@@ -60,9 +70,27 @@ func _process(delta: float) -> void:
 		_try_output()
 
 
-## Attempts to send the moving item to the building in front of the conveyor.
+## Sends as many batch items as the building in front accepts.
 func _try_output() -> void:
 	var next := building_at(cell + _dir_vec(facing))
-	if next and output_to_building(next, held_item, facing):
-		held_item = ""
+	if not next:
+		return
+	while not items.is_empty() and output_to_building(next, items[0], facing):
+		items.pop_front()
+	if items.is_empty():
 		item_progress = 0.0
+
+
+func get_save_data() -> Dictionary:
+	return {"items": items.duplicate(), "progress": item_progress}
+
+
+func load_save_data(data: Dictionary) -> void:
+	items.clear()
+	inventory.clear()
+	var saved = data.get("items", [])
+	if saved is Array:
+		for type in saved:
+			items.append(str(type))
+			inventory[str(type)] = int(inventory.get(str(type), 0)) + 1
+	item_progress = clampf(float(data.get("progress", 0.0)), 0.0, 1.0)

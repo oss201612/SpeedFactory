@@ -1,7 +1,7 @@
 extends ProducerBuilding
 
 ## Refinery: accepts any item that is not refined yet and outputs "refined <name>".
-## The core gives Autoload.refined_multiplier times the points for refined items.
+## The core gives Recipes.REFINED_BONUS x "refinery" upgrade times the points for refined items.
 
 
 func _ready() -> void:
@@ -12,6 +12,10 @@ func _ready() -> void:
 ## The refinery has no recipe to choose.
 func get_choices() -> Array:
 	return []
+
+
+func _craft_time() -> float:
+	return maxf(Recipes.REFINERY_TIME * Autoload.upgrade_value("productivity"), 0.01)
 
 
 func _can_accept_input(type: String) -> bool:
@@ -41,4 +45,5 @@ func _total_input_count() -> int:
 
 
 func _recipe_text() -> String:
-	return "any item → refined (x%.1f points in core)" % Autoload.refined_multiplier
+	var bonus := Recipes.REFINED_BONUS * Autoload.upgrade_value("refinery")
+	return "any item → refined (x%.1f points in core)" % bonus

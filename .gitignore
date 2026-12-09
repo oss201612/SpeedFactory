@@ -2,3 +2,6 @@
 .godot/
 /android/
 addons
+
+# world saves (created by the game)
+saves/

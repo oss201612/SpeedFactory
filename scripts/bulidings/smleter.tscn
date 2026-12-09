@@ -6,7 +6,6 @@
 [node name="Smleter" type="Node2D" unique_id=2027099246]
 script = ExtResource("9_script")
 building_type = "smelter"
-craft_time = 0.5
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=283845275]
 texture = ExtResource("1_8xo46")

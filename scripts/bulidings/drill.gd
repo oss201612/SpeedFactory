@@ -5,5 +5,4 @@ extends ProducerBuilding
 
 func _ready() -> void:
 	building_type = "drill"
-	craft_time = 0.25
 	super._ready()

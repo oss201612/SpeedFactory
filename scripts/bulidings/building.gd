@@ -18,7 +18,7 @@ enum BuildingStatus {
 @export var transfer_speed: float = 1.0
 ## Building footprint in map cells, used to size the hover area.
 @export var footprint: Vector2i = Vector2i.ONE
-## Price of the building in score points (not used yet, buildings are free for now).
+## Unused: prices live in Config.BUILDING_COSTS (by InventoryItem name).
 @export var cost: int = 0
 ## Whether the sprite rotates with `facing`. Multi-cell buildings without a direction keep it
 ## off, because rotating around the top-left cell would move the sprite off its footprint.
@@ -96,6 +96,27 @@ func get_selected_choice() -> String:
 ## Applies an option picked in the click window.
 func select_choice(_id: String) -> void:
 	pass
+
+
+## Building state for the save file ("state" of the building entry). Must be JSON friendly.
+func get_save_data() -> Dictionary:
+	return {"inventory": inventory.duplicate()}
+
+
+## Restores the state from get_save_data(). Called after setup().
+func load_save_data(data: Dictionary) -> void:
+	inventory = _int_dictionary(data.get("inventory", {}))
+
+
+## Converts a dictionary read from JSON (numbers are floats) to item -> positive int.
+static func _int_dictionary(value) -> Dictionary:
+	var result := {}
+	if value is Dictionary:
+		for key in value:
+			var amount := int(value[key])
+			if amount > 0:
+				result[str(key)] = amount
+	return result
 
 
 ## Accepts one item when storage, state, and the requested input side allow it.
