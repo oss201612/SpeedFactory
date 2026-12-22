@@ -14,11 +14,15 @@ const FULLSCREEN_SIZE  = Vector2i(1920, 1080)
 const WINDOWED_SIZE    = Vector2i(1600, 900) # 16:9 but smaller
 
 ## Selectable difficulties for a new world (score to reach).
+## Hours are estimates for an average player, from a simulated economy. Upgrades multiply
+## income, so time grows much slower than the target (2x points is far less than 2x time).
 const DIFFICULTIES := [
-	{"label": "1 million points", "target": 1000000},
-	{"label": "3 million points", "target": 3000000},
-	{"label": "5 million points", "target": 5000000},
+	{"label": "Short: 15 million points (~1.5 h)", "target": 15000000},
+	{"label": "Normal: 40 million points (~3 h)", "target": 40000000},
+	{"label": "Long: 75 million points (~4.5 h)", "target": 75000000},
 ]
+## Index into DIFFICULTIES preselected in the new world menu.
+const DEFAULT_DIFFICULTY: int = 1
 
 ## Points a new world starts with (enough for a core, a drill and a few conveyors).
 const STARTING_POINTS: float = 100.0

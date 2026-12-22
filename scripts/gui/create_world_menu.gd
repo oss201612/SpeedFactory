@@ -17,7 +17,7 @@ func _ready() -> void:
 	name_edit.text_submitted.connect(func(_text): _on_create_pressed())
 	for difficulty in Config.DIFFICULTIES:
 		difficulty_option.add_item(difficulty["label"])
-	difficulty_option.select(0)
+	difficulty_option.select(Config.DEFAULT_DIFFICULTY)
 	%CreateButton.pressed.connect(_on_create_pressed)
 	%BackButton.pressed.connect(func(): get_tree().change_scene_to_file(MAIN_MENU_SCENE))
 	error_label.text = ""

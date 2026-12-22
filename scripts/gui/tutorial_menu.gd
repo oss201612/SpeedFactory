@@ -29,7 +29,10 @@ func _ready() -> void:
 func _build_text() -> String:
 	var t := ""
 	t += "[font_size=26][b]Goal[/b][/font_size]\n"
-	t += "Reach the target score (1, 3 or 5 million points) as fast as possible.\n"
+	var targets: Array[String] = []
+	for difficulty in Config.DIFFICULTIES:
+		targets.append(str(int(difficulty["target"] / 1000000.0)))
+	t += "Reach the target score (%s million points) as fast as possible.\n" % " / ".join(targets)
 	t += "Mine resources, process them into more valuable items and deliver them to the core. "
 	t += "Points are also your money: buildings and upgrades are paid with them. "
 	t += "You start with %d points.\n\n" % int(Config.STARTING_POINTS)
